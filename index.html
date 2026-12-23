@@ -108,8 +108,25 @@ body{padding:24px 0}
 .motto span{display:inline}
 }
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1203316088937450');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1203316088937450&ev=PageView&noscript=1"
+/></noscript>
 <div class="page">
 
 <header>
@@ -201,5 +218,22 @@ body{padding:24px 0}
 <p class="legal">※ 本頁提供職缺資訊及應聘諮詢，實際工作內容、計薪方式及相關條件，以正式招募說明及雙方約定為準。</p>
 </footer>
 </div>
+<!-- LINE Click Tracking -->
+<script>
+document.addEventListener('click', function(event) {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    const url = new URL(link.href, document.baseURI);
+    if (url.hostname === 'lin.ee' ||
+        url.hostname === 'line.me' ||
+        url.hostname.endsWith('.line.me') ||
+        url.protocol === 'line:') {
+        if (typeof fbq === 'function') {
+            fbq('trackCustom', 'LineClick');
+        }
+    }
+});
+</script>
+<!-- End LINE Click Tracking -->
 </body>
 </html>
